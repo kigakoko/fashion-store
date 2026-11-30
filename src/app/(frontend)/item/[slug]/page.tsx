@@ -1,0 +1,27 @@
+import Link from 'next/link'
+import Image from 'next/image'
+import { notFound } from 'next/navigation'
+import { productBySlug, settings, photos, price } from '@/catalog'
+
+type Props = { params: Promise<{ slug: string }> }
+export const dynamic = 'force-dynamic'
+export async function generateMetadata({ params }: Props) {
+  const product = await productBySlug((await params).slug)
+  if (!product) return {}
+  return { title: product.name, description: product.description }
+}
+export default async function Item({ params }: Props) {
+  const [product, site] = await Promise.all([productBySlug((await params).slug), settings()])
+  if (!product) notFound()
+  const contact = site.telegram || (site.email && 'mailto:' + site.email) || site.instagram
+  return <main><header><Link href="/">Вся коллекция</Link></header><article>
+    <div className="gallery">{photos(product).map(photo => <div className="frame" key={photo.id}>
+      <Image src={photo.url!} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 55vw" />
+    </div>)}</div>
+    <section><h1>{product.name}</h1><p>{price(product.priceMinor)}</p>
+      <p className="description">{product.description}</p><h2>Размеры</h2>
+      <ul>{product.sizes.map(size => <li key={size.id}>{size.label} · {size.available ? 'В наличии' : 'Нет в наличии'}</li>)}</ul>
+      {contact && <a className="cta" href={contact}>Спросить о вещи</a>}
+    </section>
+  </article></main>
+}
