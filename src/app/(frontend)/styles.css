@@ -1,29 +1,77 @@
+:root {
+  --paper: #eeede9;
+  --ink: #242421;
+  --muted: #575752;
+  --rule: #a7a69f;
+  --ease-out: cubic-bezier(.2, .75, .24, 1);
+  --gutter: clamp(1.25rem, 3.2vw, 4rem);
+}
 * { box-sizing: border-box }
-body { margin: 0; background: #f5f4f0; color: #20201e; font: 1rem/1.5 Arial, sans-serif }
-main { max-width: 100rem; margin: auto; padding: 0 clamp(1rem, 3vw, 4rem) 4rem }
-header, nav, .caption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
-header { padding: 1.4rem 0; border-bottom: 1px solid; font-weight: 600 }
-a { color: inherit; text-underline-offset: .2em }
-a:focus-visible { outline: 3px solid; outline-offset: 4px }
-h1 { font-size: clamp(3rem, 8vw, 8rem); line-height: 1; letter-spacing: -.06em; font-weight: 500; margin: .65em 0; overflow-wrap: anywhere }
-h2 { font-size: 1rem }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem }
-.card { text-decoration: none }
-.card:hover strong { text-decoration: underline }
-.frame { position: relative; aspect-ratio: 3 / 4; background: #dfded9 }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 Arial, sans-serif }
+main { max-width: 110rem; margin: auto; padding: 0 var(--gutter) 5rem }
+a { color: inherit; text-underline-offset: .22em }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.masthead, nav, .caption { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap }
+.masthead { min-height: 4.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--ink); align-items: center }
+.wordmark { font-weight: 700; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere }
+.masthead a, .secondary-link { font-size: .875rem; text-decoration-thickness: 1px }
+.collection { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: var(--gutter); padding-top: var(--gutter) }
+.collection-title { position: sticky; top: var(--gutter); align-self: start }
+h1 { margin: 0; font: italic 400 clamp(3rem, 5.6vw, 6.5rem)/1 Georgia, 'Times New Roman', serif; letter-spacing: -.065em; overflow-wrap: anywhere }
+.count, .caption span, .item-price { font-variant-numeric: tabular-nums }
+.count { margin: 1.15rem 0 0; color: var(--muted); font-size: .875rem }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem .875rem; align-items: start }
+.card { display: block; min-width: 0; text-decoration: none }
+.card:only-child { grid-column: 1 / -1; width: min(100%, max(58svh, 23rem)); justify-self: center }
+.frame { position: relative; aspect-ratio: 3 / 4; background: #dcdad4; overflow: hidden }
 .frame img { object-fit: contain }
-.caption { margin-top: .6rem }
-.empty { padding: 2rem 0; border-top: 1px solid #aaa }
-article { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; margin-top: 2rem }
-article h1 { font-size: clamp(2.5rem,5vw,5rem) }
-.gallery { display: grid; gap: 1rem }
-.description { white-space: pre-line }
-.cta { display: inline-block; background: #20201e; color: white; padding: .8rem 1.5rem; text-decoration: none }
-@media (max-width: 700px) { .grid, article { grid-template-columns: 1fr } }
-
-.inquiry { max-width: 27rem; margin: 2rem 0; display: grid; gap: .8rem }
-.inquiry h2, .inquiry p { margin: 0 }
-.inquiry label { display: grid; gap: .25rem }
-.inquiry select, .inquiry input, .inquiry button { font: inherit; padding: .65rem; border: 1px solid; border-radius: 0 }
-.inquiry button { cursor: pointer }
-.inquiry button:disabled { cursor: wait }
+.caption { gap: .3rem .875rem; margin-top: .75rem; border-top: 1px solid var(--rule); padding-top: .5rem; overflow-wrap: anywhere }
+.caption strong { font-weight: 500 }
+.caption span { color: var(--muted); font-size: .875rem }
+.empty { border-top: 1px solid var(--rule); padding-top: 1rem; margin: 0 }
+article { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 8rem); padding-top: var(--gutter) }
+.gallery { display: grid; align-content: start; gap: .75rem }
+.gallery:empty { display: none }
+.gallery:empty + section { grid-column: 1 / -1 }
+article section { max-width: 32rem; min-width: 0 }
+article h1 { font-size: clamp(2.75rem, 5vw, 5.75rem) }
+.item-price { margin: 1rem 0 2rem }
+.description { white-space: pre-line; overflow-wrap: anywhere }
+h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transform: uppercase }
+.sizes { display: grid; gap: .25rem; padding: 0; list-style: none }
+.sizes li { display: flex; justify-content: space-between; gap: 1rem }
+.sizes li span { color: var(--muted); font-size: .875rem }
+.inquiry { margin: 2rem 0; padding-top: 1.25rem; border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.inquiry h2, .inquiry p, .inquiry label:last-of-type, .inquiry button { grid-column: 1 / -1; margin: 0 }
+.inquiry label { display: grid; gap: .3rem; font-size: .875rem }
+.inquiry select, .inquiry input { width: 100%; min-height: 2.8rem; padding: .5rem; border: 1px solid var(--rule); border-radius: 0; font: inherit; font-size: 1rem; background: transparent; color: var(--ink) }
+.cta { min-height: 3rem; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); font: inherit; cursor: pointer }
+.cta:disabled { cursor: wait; opacity: .7 }
+@media (hover: hover) {
+  .card:hover strong { text-decoration: underline; text-underline-offset: .2em }
+  .cta:hover:enabled { background: var(--paper); color: var(--ink) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collection-title h1, article h1 { animation: rise-in 420ms var(--ease-out) both }
+  .card, .gallery, .count { animation: rise-in 480ms var(--ease-out) both }
+  .card:nth-child(2) { animation-delay: 50ms }
+  .card:nth-child(3) { animation-delay: 90ms }
+  .frame img { transition: transform 480ms var(--ease-out) }
+  .cta { transition: background-color 160ms ease, color 160ms ease }
+  @keyframes rise-in { from { opacity: .15; transform: translateY(.65rem) } to { opacity: 1; transform: none } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .frame img { transform: scale(1.035) }
+}
+@media (max-width: 760px) {
+  .collection, article { grid-template-columns: minmax(0, 1fr) }
+  .collection-title { position: static; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem }
+  .collection-title h1 { font-size: clamp(3.2rem, 11vw, 5rem) }
+  .count { flex: none; margin: 0 }
+  .card:only-child { width: 100% }
+  article section { max-width: none }
+}
+@media (max-width: 550px) {
+  .grid { grid-template-columns: minmax(0, 1fr) }
+  .masthead { min-height: 3.75rem }
+}
