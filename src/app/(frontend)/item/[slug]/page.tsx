@@ -1,3 +1,4 @@
+import { InquiryForm } from '../../InquiryForm'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -21,6 +22,7 @@ export default async function Item({ params }: Props) {
     <section><h1>{product.name}</h1><p>{price(product.priceMinor)}</p>
       <p className="description">{product.description}</p><h2>Размеры</h2>
       <ul>{product.sizes.map(size => <li key={size.id}>{size.label} · {size.available ? 'В наличии' : 'Нет в наличии'}</li>)}</ul>
+      <InquiryForm slug={product.slug} sizes={product.sizes.flatMap(row => row.available && row.id ? [{ id: row.id, label: row.label }] : [])} />
       {contact && <a className="cta" href={contact}>Спросить о вещи</a>}
     </section>
   </article></main>

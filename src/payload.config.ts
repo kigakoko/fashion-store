@@ -1,3 +1,4 @@
+import { Inquiries } from './collections/Inquiries'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -9,7 +10,7 @@ import { SiteSettings } from './SiteSettings'
 
 export default buildConfig({
   admin: { user: Users.slug, importMap: { baseDir: path.resolve('src') } },
-  collections: [Users, Media, Products],
+  collections: [Users, Media, Products, Inquiries],
   globals: [SiteSettings],
   secret: process.env.PAYLOAD_SECRET || '',
   db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
