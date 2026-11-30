@@ -8,13 +8,13 @@ export default async function Catalog() {
     collection: 'products', overrideAccess: false, pagination: false, sort: '-createdAt',
   })])
   return <main>
-    <header><span>{site.name || 'Шоурум'}</span><nav aria-label="Контакты">
+    <header><span>{site.name || 'Showroom'}</span><nav aria-label="Contact">
       {site.instagram && <a href={site.instagram}>Instagram</a>}
       {site.telegram && <a href={site.telegram}>Telegram</a>}
-      {site.email && <a href={'mailto:' + site.email}>Почта</a>}
+      {site.email && <a href={'mailto:' + site.email}>Email</a>}
     </nav></header>
-    <h1>Коллекция</h1>
-    {products.docs.length === 0 && <p className="empty">Коллекция готовится к публикации.</p>}
+    <h1>Collection</h1>
+    {products.docs.length === 0 && <p className="empty">The collection is coming soon.</p>}
     <div className="grid">{products.docs.map(product => {
       const photo = photos(product)[0]
       return <Link className="card" key={product.id} href={'/item/' + product.slug}>

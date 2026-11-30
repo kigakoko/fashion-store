@@ -15,15 +15,15 @@ export default async function Item({ params }: Props) {
   const [product, site] = await Promise.all([productBySlug((await params).slug), settings()])
   if (!product) notFound()
   const contact = site.telegram || (site.email && 'mailto:' + site.email) || site.instagram
-  return <main><header><Link href="/">Вся коллекция</Link></header><article>
+  return <main><header><Link href="/">Back to collection</Link></header><article>
     <div className="gallery">{photos(product).map(photo => <div className="frame" key={photo.id}>
       <Image src={photo.url!} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 55vw" />
     </div>)}</div>
     <section><h1>{product.name}</h1><p>{price(product.priceMinor)}</p>
-      <p className="description">{product.description}</p><h2>Размеры</h2>
-      <ul>{product.sizes.map(size => <li key={size.id}>{size.label} · {size.available ? 'В наличии' : 'Нет в наличии'}</li>)}</ul>
+      <p className="description">{product.description}</p><h2>Sizes</h2>
+      <ul>{product.sizes.map(size => <li key={size.id}>{size.label} · {size.available ? 'In stock' : 'Out of stock'}</li>)}</ul>
       <InquiryForm slug={product.slug} sizes={product.sizes.flatMap(row => row.available && row.id ? [{ id: row.id, label: row.label }] : [])} />
-      {contact && <a className="cta" href={contact}>Спросить о вещи</a>}
+      {contact && <a className="cta" href={contact}>Contact the seller</a>}
     </section>
   </article></main>
 }

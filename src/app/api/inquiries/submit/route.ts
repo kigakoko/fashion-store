@@ -25,39 +25,39 @@ function allowSubmission(contact: string) {
 export async function POST(request: Request) {
   const fail = (message: string, status = 400) => NextResponse.json({ sent: false, message }, { status })
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') {
-    return fail('Некорректный формат заявки.', 415)
+    return fail('Invalid inquiry format.', 415)
   }
   const input = await request.json().catch(() => null)
-  if (!input || typeof input.slug !== 'string' || input.slug.length > 200) return fail('Проверьте выбранную вещь.')
+  if (!input || typeof input.slug !== 'string' || input.slug.length > 200) return fail('Check the selected item.')
   const { slug } = input
   const channel = input.channel
   const value = input.contact
   const sizeId = input.size
   if (typeof value !== 'string' || value.length > 254 || typeof sizeId !== 'string') {
-    return fail('Проверьте размер и контакт.')
+    return fail('Check your size and contact details.')
   }
   let contact = value.trim()
   if (channel === 'phone') {
     contact = contact.replace(/[\s()-]/g, '')
-    if (!/^\+?[0-9]{7,15}$/.test(contact)) return fail('Проверьте номер телефона.')
+    if (!/^\+?[0-9]{7,15}$/.test(contact)) return fail('Enter a valid phone number.')
   } else if (channel === 'telegram') {
-    if (!/^@?[a-zA-Z0-9_]{5,32}$/.test(contact)) return fail('Введите имя пользователя Telegram, например @username.')
+    if (!/^@?[a-zA-Z0-9_]{5,32}$/.test(contact)) return fail('Enter your Telegram username, for example @username.')
     contact = '@' + contact.replace(/^@/, '')
   } else if (channel === 'email') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return fail('Проверьте адрес электронной почты.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return fail('Enter a valid email address.')
   } else {
-    return fail('Выберите способ связи.')
+    return fail('Choose a contact method.')
   }
-  if (!allowSubmission(contact)) return fail('Слишком много попыток. Попробуйте через минуту.', 429)
+  if (!allowSubmission(contact)) return fail('Too many attempts. Try again in a minute.', 429)
   try {
     const product = await productBySlug(slug)
     const size = product?.sizes.find(row => row.id === sizeId && row.available)
-    if (!size) return fail('Этот размер больше недоступен. Обновите страницу.')
+    if (!size) return fail('This size is no longer available. Refresh the page to see the available sizes.')
     // Anonymous writes are allowed only here, after checking the published product and size.
     await (await cms()).create({ collection: 'inquiries', overrideAccess: true,
       data: { product: product.id, size: size.label, channel, contact } })
-    return NextResponse.json({ sent: true, message: 'Заявка сохранена. Продавец свяжется с вами для уточнения деталей.' }, { status: 201 })
+    return NextResponse.json({ sent: true, message: 'Inquiry received. The seller will contact you to confirm the details.' }, { status: 201 })
   } catch {
-    return fail('Не удалось сохранить заявку. Попробуйте ещё раз.', 503)
+    return fail('We couldn’t save your inquiry. Please try again.', 503)
   }
 }

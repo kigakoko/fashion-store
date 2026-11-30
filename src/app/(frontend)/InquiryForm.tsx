@@ -5,7 +5,7 @@ import { useActionState, useState } from 'react'
 
 const channels = {
   telegram: { label: 'Telegram', placeholder: '@username', type: 'text' },
-  phone: { label: 'Телефон', placeholder: '+375…', type: 'tel' },
+  phone: { label: 'Phone', placeholder: '+375…', type: 'tel' },
   email: { label: 'Email', placeholder: 'name@example.com', type: 'email' },
 } as const
 
@@ -23,23 +23,23 @@ export function InquiryForm({ slug, sizes }: { slug: string; sizes: { id: string
       const data = await response.json()
       return { sent: response.ok && data.sent === true, message: String(data.message) }
     } catch {
-      return { sent: false, message: 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.' }
+      return { sent: false, message: 'We couldn’t send your inquiry. Check your connection and try again.' }
     }
   }, { sent: false, message: '' })
   if (!sizes.length) return null
   if (result.sent) return <p role="status">{result.message}</p>
   return <form className="inquiry" action={action}>
-    <h2>Заявка на вещь</h2>
-    <label>Размер<select name="size" value={size} onChange={e => setSize(e.target.value)} required>
+    <h2>Inquire about this item</h2>
+    <label>Size<select name="size" value={size} onChange={e => setSize(e.target.value)} required>
       {sizes.map(row => <option key={row.id} value={row.id}>{row.label}</option>)}
     </select></label>
-    <label>Способ связи<select name="channel" value={channel} onChange={e => {
+    <label>Contact method<select name="channel" value={channel} onChange={e => {
       setChannel(e.target.value as keyof typeof channels)
       setContact('')
     }}>{Object.entries(channels).map(([key, info]) => <option key={key} value={key}>{info.label}</option>)}</select></label>
-    <label>Ваш контакт<input name="contact" type={channels[channel].type} required maxLength={254}
+    <label>Contact details<input name="contact" type={channels[channel].type} required maxLength={254}
       placeholder={channels[channel].placeholder} value={contact} onChange={e => setContact(e.target.value)} /></label>
-    <button className="cta" disabled={pending}>{pending ? 'Отправляем…' : 'Отправить заявку'}</button>
+    <button className="cta" disabled={pending}>{pending ? 'Sending…' : 'Send inquiry'}</button>
     {result.message && <p role="alert">{result.message}</p>}
   </form>
 }

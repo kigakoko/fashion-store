@@ -1,21 +1,23 @@
 # Fashion Store
 
-Первый этап V2 — каталог одного шоурума на Next.js App Router, Payload CMS и PostgreSQL. Продавец ведёт товары, фотографии, размеры, наличие и контакты в админке. У каждой опубликованной вещи есть адрес `/item/<slug>`. Цены хранятся в копейках BYN.
+A single-seller clothing showroom built with Next.js App Router, Payload CMS and PostgreSQL. The seller manages products, photos, sizes, availability and contact details in the admin panel. Each published item has its own URL at `/item/<slug>`. Prices are stored in BYN kopecks.
 
-## Локальный запуск
+## Local setup
 
-1. Установите Node.js 22.23.5 или более свежую совместимую версию из поля `engines` в package.json, npm и Docker с поддержкой Linux-контейнеров.
-2. Скопируйте `.env.example` в `.env`. Задайте случайный пароль буквами и цифрами в обоих полях подключения и отдельное случайное значение PAYLOAD_SECRET.
-3. Выполните `docker compose up -d db`, затем `npm ci` и `npm run dev`. Для уже запущенного PostgreSQL достаточно указать его DATABASE_URL.
-4. Откройте http://localhost:3000/admin и создайте первую учётную запись продавца. Адрес каталога — http://localhost:3000.
-5. В Site Settings укажите название и контакты. Загрузите фото в Media и разрешите публичный доступ к нужным снимкам. В Products добавьте вещь, её адрес, цену в копейках и размеры, затем включите Published.
+1. Install Node.js 22.23.5 or another version supported by the `engines` field in `package.json`, along with npm and Docker with Linux container support.
+2. Copy `.env.example` to `.env`. Use the same random alphanumeric database password in `POSTGRES_PASSWORD` and `DATABASE_URL`. Generate a separate random value for `PAYLOAD_SECRET`.
+3. Run `docker compose up -d db`, then `npm ci` and `npm run dev`. To use an existing PostgreSQL server, set `DATABASE_URL` to its connection string and skip the Docker step.
+4. Open the [admin panel](http://localhost:3000/admin) and create the first seller account. The [catalog](http://localhost:3000) runs on the same server.
+5. Enter the showroom name and contact details in **Site Settings**. Upload photos in **Media** and enable public access for the ones you want to display. In **Products**, enter the item details, slug, price in kopecks and sizes, attach photos, then enable **Published**.
 
-Для проверки на вымышленных данных выполните `npm run payload -- run scripts/demo.ts` в режиме разработки. Команда добавляет одну явно помеченную демонстрационную куртку, которую можно удалить через админку.
+To add a sample jacket in development, run `npm run payload -- run scripts/demo.ts`. You can remove the demo item in the admin panel.
 
-## Проверки
+## Checks
 
-`npm run generate:types`, `npm run generate:importmap`, `npm run typecheck`, `npm run lint`, `npm run build`. Для локальной разработки Payload синхронизирует схему PostgreSQL. Для развёртывания потребуется подготовить и применить миграции.
+Run `npm run generate:types`, `npm run generate:importmap`, `npm run typecheck`, `npm run lint` and `npm run build`. Payload synchronizes the PostgreSQL schema during local development. Prepare and apply migrations for deployment.
 
-## Следующий этап V2
+## Inquiries and delivery
 
-Покупатель оставляет заявку на доступный размер и указывает один контакт на выбор — Telegram, телефон или email. Продавец видит её в разделе Inquiries в админке. Следующий шаг — уведомления продавцу по email и в Telegram. Город отправления — Минск. СДЭК рассматривается как предварительный вариант. Расчёт доставки в Беларусь и Россию и выбор пункта выдачи зависят от доступных продавцу тарифов. После подтверждения наличия и доставки продавец вручную отправляет ссылку на оплату.
+Customers select an available size and provide one contact method (Telegram, phone or email). The seller can view submissions under **Inquiries** in the admin panel.
+
+The next V2 milestone is seller notifications by email and Telegram. The shipping origin is Minsk. CDEK is a candidate for deliveries to Belarus and Russia. Rates and pickup options depend on the seller’s carrier agreement. The planned payment flow uses a payment link issued manually after the seller confirms availability and shipping.

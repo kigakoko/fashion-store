@@ -9,5 +9,5 @@ export const productBySlug = cache(async (slug: string) => {
   const result = await (await cms()).find({ collection: 'products', where: { slug: { equals: slug } }, limit: 1, overrideAccess: false })
   return result.docs[0]
 })
-export const price = (minor: number) => new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN' }).format(minor / 100)
+export const price = (minor: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'BYN' }).format(minor / 100)
 export const photos = (product: Product) => product.images.filter((image): image is Media => typeof image === 'object' && !!image?.url)
