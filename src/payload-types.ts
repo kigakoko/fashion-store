@@ -157,7 +157,6 @@ export interface User {
  */
 export interface Media {
   id: number;
-  alt?: string | null;
   visible?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -323,7 +322,6 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
   visible?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -420,6 +418,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteSetting {
   id: number;
   name?: string | null;
+  collectionTitle?: string | null;
+  collectionDescription?: string | null;
   email?: string | null;
   instagram?: string | null;
   telegram?: string | null;
@@ -451,6 +451,8 @@ export interface SiteSetting {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
+  collectionTitle?: T;
+  collectionDescription?: T;
   email?: T;
   instagram?: T;
   telegram?: T;

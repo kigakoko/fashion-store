@@ -7,6 +7,8 @@ export const SiteSettings: GlobalConfig = {
   access: { read: () => true },
   fields: [
     { name: 'name', label: 'Showroom name', type: 'text' },
+    { name: 'collectionTitle', label: 'Collection title', type: 'text', defaultValue: 'Collection' },
+    { name: 'collectionDescription', label: 'Collection description', type: 'textarea' },
     { name: 'email', type: 'email' },
     ...(['instagram', 'telegram'] as const).map(name => ({
       name, type: 'text' as const,
