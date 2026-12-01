@@ -6,39 +6,26 @@ import { useRef, useState } from 'react'
 
 type Photo = { id: number; url: string; alt: string; width: number; height: number }
 
-function ZoomPhoto({ photo, quality }: { photo: Photo; quality: PhotoQuality }) {
-  const [zoomed, setZoomed] = useState(false)
-  const moved = useRef(false)
-  const start = useRef({ x: 0, y: 0 })
-  const focusPoint = (button: HTMLButtonElement, x: number, y: number) => {
-    const rect = button.getBoundingClientRect()
-    button.style.setProperty('--zoom-x', Math.max(0, Math.min(100, 100 * (x - rect.left) / rect.width)) + '%')
-    button.style.setProperty('--zoom-y', Math.max(0, Math.min(100, 100 * (y - rect.top) / rect.height)) + '%')
-  }
-  return <button type="button" className="zoom-photo" aria-label="Magnify photo" aria-pressed={zoomed}
-    onPointerDown={event => {
-      start.current = { x: event.clientX, y: event.clientY }
-      moved.current = false
-      focusPoint(event.currentTarget, event.clientX, event.clientY)
-    }}
-    onPointerMove={event => {
-      if (!zoomed) return
-      if (event.buttons && Math.hypot(event.clientX - start.current.x, event.clientY - start.current.y) > 5) moved.current = true
-      focusPoint(event.currentTarget, event.clientX, event.clientY)
-    }}
-    onClick={event => {
-      if (event.detail === 0) {
-        event.currentTarget.style.removeProperty('--zoom-x')
-        event.currentTarget.style.removeProperty('--zoom-y')
-      } else if (moved.current) return
-      setZoomed(!zoomed)
-    }}
-    onKeyDown={event => { if (event.key === 'Escape') setZoomed(false) }}>
-    <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} draggable={false}
-      {...photoProps(quality)} sizes={zoomed ? '(max-width: 760px) 200vw, 120vw' : '(max-width: 760px) 100vw, 60vw'} loading="eager" />
-    <span className="zoom-badge" aria-hidden="true">{zoomed ? '−' : '+ 2×'}</span>
-  </button>
+function PhotoPreview({ photo, quality }: { photo: Photo; quality: PhotoQuality }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  return <>
+    <button type="button" className="open-photo" aria-label="Open larger photo" aria-haspopup="dialog"
+      onClick={() => { dialog.current?.showModal(); setOpen(true) }}>
+      <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height}
+        {...photoProps(quality)} sizes="(max-width: 760px) 100vw, 60vw" loading="eager" />
+    </button>
+    <dialog ref={dialog} className="photo-preview" aria-label={photo.alt + ' — enlarged photo'}
+      onClose={() => setOpen(false)}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
+      {open && <Image src={photo.url} alt={photo.alt} width={photo.width} height={photo.height}
+        {...photoProps(quality)} sizes="(max-width: 1200px) 94vw, 1120px"
+        style={{ width: 'min(94vw, 70rem, ' + (90 * photo.width / photo.height) + 'dvh)' }} />}
+      <button type="button" className="close-photo" aria-label="Close photo" onClick={() => dialog.current?.close()}>×</button>
+    </dialog>
+  </>
 }
+
 export function ItemGallery({ photos, layout, quality }: { photos: Photo[]; quality: PhotoQuality; layout: 'single' | 'editorial' }) {
   const [selected, setSelected] = useState(0)
   const index = selected < photos.length ? selected : 0
@@ -54,7 +41,7 @@ export function ItemGallery({ photos, layout, quality }: { photos: Photo[]; qual
       </button>)}
     </div>}
     <div className="spread">
-      <div className="lead-photo" key={active.id}><ZoomPhoto photo={active} quality={quality} /></div>
+      <div className="lead-photo" key={active.id}><PhotoPreview photo={active} quality={quality} /></div>
       {details.length > 0 && <div className="side-photos">{details.map(photo => <button key={photo.id} type="button"
         onClick={() => setSelected(photos.indexOf(photo))} aria-label={'View detail: ' + photo.alt}>
         <Image src={photo.url} alt="" width={photo.width} height={photo.height} {...photoProps(quality)} sizes="20vw" />

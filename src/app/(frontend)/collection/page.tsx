@@ -1,3 +1,4 @@
+import '@fontsource/jost/400.css'
 import { SocialLinks } from '../SocialLinks'
 import { photoProps, resolvePhotoQuality } from '@/photoQuality'
 import Image from 'next/image'

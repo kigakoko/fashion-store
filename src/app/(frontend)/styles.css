@@ -17,7 +17,13 @@ a { color: inherit; text-underline-offset: .22em }
 .wordmark { font-weight: 700; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .12em; overflow-wrap: anywhere }
 .masthead a, .secondary-link { font-size: .875rem; text-decoration-thickness: 1px }
 .collection { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); padding-top: var(--gutter) }
-.collection-title .description { max-width: 64ch; margin: .75rem 0 }
+.collection-title .description {
+  max-width: 58ch;
+  margin: .9rem 0;
+  font: 400 .9375rem/1.7 'Jost', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
 h1 { margin: 0; font: italic 400 clamp(3rem, 5.6vw, 6.5rem)/1 'Instrument Serif', serif; letter-spacing: -.065em; overflow-wrap: anywhere }
 .count, .caption span, .item-price { font-variant-numeric: tabular-nums }
 .count { margin: 1.15rem 0 0; color: var(--muted); font-size: .875rem }
@@ -144,10 +150,12 @@ article h1 { font-size: clamp(4rem, 7.3vw, 8rem); line-height: .9; letter-spacin
   .lead-photo { animation: rise-in 240ms var(--ease-out) both }
 }
 
-.photo-layout .zoom-photo { display: block; position: relative; width: 100%; overflow: hidden; background: transparent; cursor: zoom-in }
-.photo-layout .zoom-photo[aria-pressed=true] { cursor: zoom-out; touch-action: none }
-.zoom-photo[aria-pressed=true] img { transform: scale(2); transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%) }
-.zoom-badge { position: absolute; bottom: .75rem; right: .75rem; padding: .3rem .6rem; color: var(--ink); background: var(--paper); font: .875rem "Space Mono", monospace }
+.photo-layout .open-photo { display: block; width: 100%; background: transparent; cursor: zoom-in }
+.photo-preview { position: fixed; inset: 0; width: fit-content; height: fit-content; max-width: 94vw; max-height: 90dvh; padding: 0; margin: auto; border: 0; background: var(--paper); color: var(--ink) }
+.photo-preview::backdrop { background: rgb(0 0 0 / 72%) }
+.photo-preview img { display: block; height: auto }
+.photo-preview .close-photo { position: absolute; right: .5rem; top: .5rem; width: 2.75rem; height: 2.75rem; background: var(--paper); color: var(--ink); font-size: 1.5rem }
+body:has(.photo-preview[open]) { overflow: hidden }
 @media (min-width: 551px) and (max-width: 900px) {
   .grid { grid-template-columns: repeat(auto-fit, minmax(40%, 1fr)) }
 }
