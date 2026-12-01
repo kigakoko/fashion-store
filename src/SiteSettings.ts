@@ -46,7 +46,10 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'homeMedia', type: 'upload', relationTo: 'media', hasMany: true,
       label: 'Homepage photos and videos',
-      admin: { description: 'Select or upload photos, MP4 or WebM videos. Arrange files in display order. Enable public access in Media for each file you want to show.' },
+      admin: {
+        description: 'Select or upload photos, MP4 or WebM videos. Enable public access in Media for each file you want to show.',
+        components: { afterInput: ['/admin/HomeMediaPreview#HomeMediaPreview'] },
+      },
     },
   ],
 }

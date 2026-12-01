@@ -437,7 +437,7 @@ export interface SiteSetting {
    */
   homeLayout?: ('stack' | 'grid' | 'cover') | null;
   /**
-   * Select or upload photos, MP4 or WebM videos. Arrange files in display order. Enable public access in Media for each file you want to show.
+   * Select or upload photos, MP4 or WebM videos. Enable public access in Media for each file you want to show.
    */
   homeMedia?: (number | Media)[] | null;
   updatedAt?: string | null;
