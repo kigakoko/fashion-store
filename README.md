@@ -16,7 +16,7 @@ To add a sample jacket in development, run `npm run payload -- run scripts/demo.
 
 In **Site Settings**, set the showroom name, Instagram, Telegram and email. Use **Additional social links** for other profiles. Empty links are hidden.
 
-Upload photos (JPEG, PNG or WebP) and videos (MP4 or WebM) to **Media**, add a text description and enable **Allow public access to this file**. In **Site Settings → Homepage photos and videos**, select the files in display order and save. Videos play on demand. A generated textile study appears when there are no public homepage files.
+Upload photos (JPEG, PNG or WebP) and videos (MP4 or WebM) to **Media**, add a text description and enable **Allow public access to this file**. In **Site Settings → Homepage photos and videos**, select the files in display order and save. Choose **Homepage media layout** to stack the files, use two columns, or feature the first file above a grid. Phones show a single column. Videos play on demand. A generated textile study appears when there are no public homepage files.
 
 ## Checks
 

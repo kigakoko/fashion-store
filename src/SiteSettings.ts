@@ -28,9 +28,18 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'homeLayout', label: 'Homepage media layout', type: 'select', defaultValue: 'stack',
+      options: [
+        { label: 'Full-width stack', value: 'stack' },
+        { label: 'Two-column grid', value: 'grid' },
+        { label: 'Full-width cover, then grid', value: 'cover' },
+      ],
+      admin: { description: 'Applies to both photos and videos. On phones, all files appear in a single column.' },
+    },
+    {
       name: 'homeMedia', type: 'upload', relationTo: 'media', hasMany: true,
       label: 'Homepage photos and videos',
-      admin: { description: 'Arrange files in display order. Enable public access in Media for each file you want to show.' },
+      admin: { description: 'Select or upload photos, MP4 or WebM videos. Arrange files in display order. Enable public access in Media for each file you want to show.' },
     },
   ],
 }

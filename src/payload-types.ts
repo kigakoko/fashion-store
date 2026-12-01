@@ -424,7 +424,11 @@ export interface SiteSetting {
       }[]
     | null;
   /**
-   * Arrange files in display order. Enable public access in Media for each file you want to show.
+   * Applies to both photos and videos. On phones, all files appear in a single column.
+   */
+  homeLayout?: ('stack' | 'grid' | 'cover') | null;
+  /**
+   * Select or upload photos, MP4 or WebM videos. Arrange files in display order. Enable public access in Media for each file you want to show.
    */
   homeMedia?: (number | Media)[] | null;
   updatedAt?: string | null;
@@ -446,6 +450,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  homeLayout?: T;
   homeMedia?: T;
   updatedAt?: T;
   createdAt?: T;

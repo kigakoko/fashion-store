@@ -16,17 +16,20 @@ export default async function Home() {
     typeof file === 'object' && file?.visible && file.url
       ? [{ id: file.id, url: file.url, alt: file.alt, video: file.mimeType?.startsWith('video/') }]
       : [])
+  const layout = site.homeLayout ?? 'stack'
   return <main className="home">
     <header className="home-header">
       <h1>{site.name || 'Showroom'}</h1>
       <Link className="enter-collection" href="/collection">View collection</Link>
     </header>
     <SocialLinks site={site} />
-    <div className="home-gallery">
+    <div className="home-gallery" data-layout={layout}>
       {assets.length ? assets.map((asset, index) => <div className="home-frame" key={asset.id}>
         {asset.video
           ? <video src={asset.url} aria-label={asset.alt} controls playsInline preload="metadata" />
-          : <Image src={asset.url} alt={asset.alt} fill sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} />}
+          : <Image src={asset.url} alt={asset.alt} fill quality={90}
+              sizes={assets.length === 1 || layout === 'stack' || (layout === 'cover' && index === 0)
+                ? '100vw' : '(max-width: 760px) 100vw, 50vw'} loading={index === 0 ? 'eager' : 'lazy'} />}
       </div>) : <div className="home-frame">
         <Image src="/fabric-study.webp" alt="Sculptural folds of charcoal twill in side light" fill sizes="100vw" loading="eager" unoptimized />
       </div>}

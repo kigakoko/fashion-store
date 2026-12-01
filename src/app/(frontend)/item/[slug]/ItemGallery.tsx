@@ -20,10 +20,10 @@ export function ItemGallery({ photos, layout }: { photos: Photo[]; layout: 'sing
       </button>)}
     </div>}
     <div className="spread">
-      <div className="lead-photo" key={active.id}><Image src={active.url} alt={active.alt} fill sizes="(max-width: 760px) 100vw, 48vw" loading="eager" /></div>
+      <div className="lead-photo" key={active.id}><Image src={active.url} alt={active.alt} fill quality={90} sizes="(max-width: 760px) 100vw, 48vw" loading="eager" /></div>
       {details.length > 0 && <div className="side-photos">{details.map(photo => <button key={photo.id} type="button"
         onClick={() => setSelected(photos.indexOf(photo))} aria-label={'View detail: ' + photo.alt}>
-        <Image src={photo.url} alt="" fill sizes="20vw" />
+        <Image src={photo.url} alt="" fill quality={90} sizes="20vw" />
       </button>)}</div>}
     </div>
     {photos.length > 1 && <div className="photo-controls">
