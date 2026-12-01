@@ -1,3 +1,4 @@
+import { photoProps, resolvePhotoQuality } from '@/photoQuality'
 import Image from 'next/image'
 import Link from 'next/link'
 import { settings } from '@/catalog'
@@ -27,7 +28,7 @@ export default async function Home() {
       {assets.length ? assets.map((asset, index) => <div className="home-frame" key={asset.id}>
         {asset.video
           ? <video src={asset.url} aria-label={asset.alt} controls playsInline preload="metadata" />
-          : <Image src={asset.url} alt={asset.alt} fill quality={90}
+          : <Image src={asset.url} alt={asset.alt} fill {...photoProps(resolvePhotoQuality(site.photoQuality))}
               sizes={assets.length === 1 || layout === 'stack' || (layout === 'cover' && index === 0)
                 ? '100vw' : '(max-width: 760px) 100vw, 50vw'} loading={index === 0 ? 'eager' : 'lazy'} />}
       </div>) : <div className="home-frame">

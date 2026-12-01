@@ -182,6 +182,10 @@ export interface Product {
   description: string;
   priceMinor: number;
   /**
+   * Applies to the collection cover and all photos in this product gallery.
+   */
+  photoQuality?: ('inherit' | 'standard' | 'high' | 'original') | null;
+  /**
    * Arrange Images below in display order. The first is the cover; the next two are the desktop detail panels.
    */
   galleryLayout?: ('editorial' | 'single') | null;
@@ -341,6 +345,7 @@ export interface ProductsSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   priceMinor?: T;
+  photoQuality?: T;
   galleryLayout?: T;
   images?: T;
   sizes?:
@@ -424,6 +429,10 @@ export interface SiteSetting {
       }[]
     | null;
   /**
+   * Default for uploaded photos across the showroom. Original serves the uploaded file at full resolution, including thumbnails.
+   */
+  photoQuality?: ('standard' | 'high' | 'original') | null;
+  /**
    * Applies to both photos and videos. On phones, all files appear in a single column.
    */
   homeLayout?: ('stack' | 'grid' | 'cover') | null;
@@ -450,6 +459,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  photoQuality?: T;
   homeLayout?: T;
   homeMedia?: T;
   updatedAt?: T;

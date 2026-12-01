@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { photoQualityOptions } from '../photoQuality'
+
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'slug', 'published'] },
@@ -11,6 +13,11 @@ export const Products: CollectionConfig = {
     { name: 'description', type: 'textarea', required: true },
     { name: 'priceMinor', label: 'Price in kopecks (BYN)', type: 'number', required: true, min: 0,
       validate: (value: number | null | undefined) => Number.isSafeInteger(value) && Number(value) >= 0 || 'Enter a whole number of kopecks.' },
+    {
+      name: 'photoQuality', type: 'select', label: 'Photo quality', defaultValue: 'inherit',
+      options: [{ label: 'Use site setting', value: 'inherit' }, ...photoQualityOptions],
+      admin: { description: 'Applies to the collection cover and all photos in this product gallery.' },
+    },
     {
       name: 'galleryLayout', type: 'select', defaultValue: 'editorial',
       options: [

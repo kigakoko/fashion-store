@@ -1,11 +1,12 @@
 'use client'
 
+import { photoProps, type PhotoQuality } from '@/photoQuality'
 import Image from 'next/image'
 import { useState } from 'react'
 
 type Photo = { id: number; url: string; alt: string }
 
-export function ItemGallery({ photos, layout }: { photos: Photo[]; layout: 'single' | 'editorial' }) {
+export function ItemGallery({ photos, layout, quality }: { photos: Photo[]; quality: PhotoQuality; layout: 'single' | 'editorial' }) {
   const [selected, setSelected] = useState(0)
   const index = selected < photos.length ? selected : 0
   const active = photos[index]
@@ -16,14 +17,14 @@ export function ItemGallery({ photos, layout }: { photos: Photo[]; layout: 'sing
     {photos.length > 1 && <div className="thumbs" role="group" aria-label="Product photos">
       {photos.map((photo, position) => <button key={photo.id} type="button" onClick={() => setSelected(position)}
         aria-label={'Show photo ' + (position + 1)} aria-pressed={position === index}>
-        <Image src={photo.url} alt="" fill sizes="72px" />
+        <Image src={photo.url} alt="" fill {...photoProps(quality, true)} sizes="72px" />
       </button>)}
     </div>}
     <div className="spread">
-      <div className="lead-photo" key={active.id}><Image src={active.url} alt={active.alt} fill quality={90} sizes="(max-width: 760px) 100vw, 48vw" loading="eager" /></div>
+      <div className="lead-photo" key={active.id}><Image src={active.url} alt={active.alt} fill {...photoProps(quality)} sizes="(max-width: 760px) 100vw, 48vw" loading="eager" /></div>
       {details.length > 0 && <div className="side-photos">{details.map(photo => <button key={photo.id} type="button"
         onClick={() => setSelected(photos.indexOf(photo))} aria-label={'View detail: ' + photo.alt}>
-        <Image src={photo.url} alt="" fill quality={90} sizes="20vw" />
+        <Image src={photo.url} alt="" fill {...photoProps(quality)} sizes="20vw" />
       </button>)}</div>}
     </div>
     {photos.length > 1 && <div className="photo-controls">

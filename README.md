@@ -18,6 +18,10 @@ In **Site Settings**, set the showroom name, Instagram, Telegram and email. Use 
 
 Upload photos (JPEG, PNG or WebP) and videos (MP4 or WebM) to **Media**, add a text description and enable **Allow public access to this file**. In **Site Settings → Homepage photos and videos**, select the files in display order and save. Choose **Homepage media layout** to stack the files, use two columns, or feature the first file above a grid. Phones show a single column. Videos play on demand. A generated textile study appears when there are no public homepage files.
 
+## Photo quality
+
+Set **Photo quality** in **Site Settings** for uploaded showroom photos. Products inherit this setting unless you choose an override in **Products → Photo quality**. Standard uses quality 75. High uses 90 for large photos and 75 for thumbnails. Original serves the uploaded file directly at full resolution, including for thumbnails.
+
 ## Checks
 
 Run `npm run generate:types`, `npm run generate:importmap`, `npm run typecheck`, `npm run lint` and `npm run build`. Payload synchronizes the PostgreSQL schema during local development. Prepare and apply migrations for deployment.

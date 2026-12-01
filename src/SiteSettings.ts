@@ -1,5 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
+import { photoQualityOptions } from './photoQuality'
+
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   access: { read: () => true },
@@ -26,6 +28,11 @@ export const SiteSettings: GlobalConfig = {
           return 'Enter a full HTTPS URL.'
         } },
       ],
+    },
+    {
+      name: 'photoQuality', type: 'select', label: 'Photo quality', defaultValue: 'high',
+      options: photoQualityOptions,
+      admin: { description: 'Default for uploaded photos across the showroom. Original serves the uploaded file at full resolution, including thumbnails.' },
     },
     {
       name: 'homeLayout', label: 'Homepage media layout', type: 'select', defaultValue: 'stack',
