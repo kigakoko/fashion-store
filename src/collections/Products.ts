@@ -11,6 +11,7 @@ export const Products: CollectionConfig = {
     { name: 'slug', type: 'text', required: true, unique: true,
       validate: (value: string | null | undefined) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value ?? '') || 'Use lowercase letters, digits and hyphens.' },
     { name: 'description', type: 'textarea', required: true },
+    { name: 'materials', type: 'textarea' },
     { name: 'priceMinor', label: 'Price in kopecks (BYN)', type: 'number', required: true, min: 0,
       validate: (value: number | null | undefined) => Number.isSafeInteger(value) && Number(value) >= 0 || 'Enter a whole number of kopecks.' },
     {

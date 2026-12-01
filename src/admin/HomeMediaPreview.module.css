@@ -1,12 +1,12 @@
 .editor { margin-top: 1.5rem; max-width: 46rem }
 .editor h3 { margin: 0 }
 .editor p { color: var(--theme-elevation-700); margin: .4rem 0 .85rem }
-.grid { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) }
+.grid { display: grid; align-items: start; gap: .5rem; grid-template-columns: minmax(0, 1fr) }
 .editor:is([data-layout="grid"], [data-layout="cover"]) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .editor[data-layout="cover"] .tile:first-child, .tile:only-child { grid-column: 1 / -1 }
-.tile { position: relative; height: clamp(7rem, 17vw, 12rem); padding: 0; overflow: hidden; border: 1px solid var(--theme-elevation-300); background: #191919; color: white; font: inherit; cursor: grab; touch-action: manipulation }
-.tile img, .tile video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none }
+.tile { position: relative; min-height: 2rem; padding: 0; overflow: hidden; border: 1px solid var(--theme-elevation-300); background: #191919; color: white; font: inherit; cursor: grab; touch-action: manipulation }
+.tile img, .tile video { display: block; width: 100%; height: auto; object-fit: contain; pointer-events: none }
 .tile video { object-fit: contain }
 .tile[data-dragging="true"] { z-index: 1; cursor: grabbing }
 .tile:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
-.caption { position: absolute; bottom: 0; left: 0; max-width: 100%; padding: .25rem .5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #161616; color: white }
+.caption { display: block; text-align: left; max-width: 100%; padding: .25rem .5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #161616; color: white }

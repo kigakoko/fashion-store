@@ -14,7 +14,7 @@ function MediaTile({ id }: { id: number }) {
   return <>
     {media.url && (media.mimeType?.startsWith('video/')
       ? <video src={media.url} muted playsInline preload="metadata" />
-      : <Image src={media.url} alt="" fill sizes="320px" unoptimized draggable={false} />)}
+      : <Image src={media.url} alt="" width={media.width || 1200} height={media.height || 800} sizes="320px" unoptimized draggable={false} />)}
     <span className={styles.caption}>
       {isError ? 'Preview unavailable' : media.filename || 'Loading…'}
       {media.visible === false && ' · Private'}

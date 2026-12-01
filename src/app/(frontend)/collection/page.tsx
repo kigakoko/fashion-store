@@ -25,7 +25,7 @@ export default async function Catalog() {
         <div className="grid">{products.docs.map((product, index) => {
           const photo = photos(product)[0]
           return <Link className="card" key={product.id} href={'/item/' + product.slug}>
-            <div className="frame">{photo?.url && <Image src={photo.url} alt={photo.alt} fill {...photoProps(resolvePhotoQuality(site.photoQuality, product.photoQuality))}
+            <div className="frame">{photo?.url && <Image src={photo.url} alt={photo.alt || product.name} width={photo.width || 1200} height={photo.height || 1600} {...photoProps(resolvePhotoQuality(site.photoQuality, product.photoQuality))}
               loading={index === 0 ? 'eager' : 'lazy'}
               sizes={count === 1 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 550px) 100vw, (max-width: 760px) 50vw, 35vw'} />}</div>
             <div className="caption"><strong>{product.name}</strong><span>{price(product.priceMinor)}</span></div>

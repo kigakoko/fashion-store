@@ -157,7 +157,7 @@ export interface User {
  */
 export interface Media {
   id: number;
-  alt: string;
+  alt?: string | null;
   visible?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -180,6 +180,7 @@ export interface Product {
   name: string;
   slug: string;
   description: string;
+  materials?: string | null;
   priceMinor: number;
   /**
    * Applies to the collection cover and all photos in this product gallery.
@@ -344,6 +345,7 @@ export interface ProductsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  materials?: T;
   priceMinor?: T;
   photoQuality?: T;
   galleryLayout?: T;
@@ -437,7 +439,7 @@ export interface SiteSetting {
    */
   homeLayout?: ('stack' | 'grid' | 'cover') | null;
   /**
-   * Select or upload photos, MP4 or WebM videos. Enable public access in Media for each file you want to show.
+   * Select or upload photos, MP4 or WebM videos. New uploads are public by default.
    */
   homeMedia?: (number | Media)[] | null;
   updatedAt?: string | null;

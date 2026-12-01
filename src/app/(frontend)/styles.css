@@ -1,14 +1,14 @@
 :root {
   color-scheme: dark;
-  --paper: #000;
-  --ink: #e5e2dd;
-  --muted: #b9b8b2;
-  --rule: #696863;
+  --paper: #080808;
+  --ink: #dedbd4;
+  --muted: #92918d;
+  --rule: #383838;
   --ease-out: cubic-bezier(.2, .75, .24, 1);
   --gutter: clamp(1.25rem, 3.2vw, 4rem);
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Courier New", monospace }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Space Mono", monospace }
 main { max-width: 110rem; margin: auto; padding: 0 var(--gutter) 5rem }
 a { color: inherit; text-underline-offset: .22em }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
@@ -18,14 +18,14 @@ a { color: inherit; text-underline-offset: .22em }
 .masthead a, .secondary-link { font-size: .875rem; text-decoration-thickness: 1px }
 .collection { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: var(--gutter); padding-top: var(--gutter) }
 .collection-title { position: sticky; top: var(--gutter); align-self: start }
-h1 { margin: 0; font: italic 400 clamp(3rem, 5.6vw, 6.5rem)/1 Georgia, 'Times New Roman', serif; letter-spacing: -.065em; overflow-wrap: anywhere }
+h1 { margin: 0; font: italic 400 clamp(3rem, 5.6vw, 6.5rem)/1 'Instrument Serif', serif; letter-spacing: -.065em; overflow-wrap: anywhere }
 .count, .caption span, .item-price { font-variant-numeric: tabular-nums }
 .count { margin: 1.15rem 0 0; color: var(--muted); font-size: .875rem }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem .875rem; align-items: start }
 .card { display: block; min-width: 0; text-decoration: none }
 .card:only-child { grid-column: 1 / -1; width: min(100%, max(58svh, 23rem)); justify-self: center }
-.frame { position: relative; aspect-ratio: 3 / 4; background: #dcdad4; overflow: hidden }
-.frame img { object-fit: contain }
+.frame { position: relative; background: transparent }
+.frame img, .home-frame img, .home-frame video { display: block; width: 100%; height: auto; object-fit: contain }
 .caption { gap: .3rem .875rem; margin-top: .75rem; border-top: 1px solid var(--rule); padding-top: .5rem; overflow-wrap: anywhere }
 .caption strong { font-weight: 500 }
 .caption span { color: var(--muted); font-size: .875rem }
@@ -37,7 +37,7 @@ article { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr)
 article section { max-width: 32rem; min-width: 0 }
 article h1 { font-size: clamp(2.75rem, 5vw, 5.75rem) }
 .item-price { margin: 1rem 0 2rem }
-.description { white-space: pre-line; overflow-wrap: anywhere }
+.description { font-family: 'Inter', sans-serif; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere }
 h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transform: uppercase }
 .sizes { display: grid; gap: .25rem; padding: 0; list-style: none }
 .sizes li { display: flex; justify-content: space-between; gap: 1rem }
@@ -57,13 +57,10 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
   .card, .gallery, .count { animation: rise-in 480ms var(--ease-out) both }
   .card:nth-child(2) { animation-delay: 50ms }
   .card:nth-child(3) { animation-delay: 90ms }
-  .frame img { transition: transform 480ms var(--ease-out) }
   .cta { transition: background-color 160ms ease, color 160ms ease }
   @keyframes rise-in { from { opacity: .15; transform: translateY(.65rem) } to { opacity: 1; transform: none } }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card:hover .frame img { transform: scale(1.035) }
-}
+
 @media (max-width: 760px) {
   .collection, article { grid-template-columns: minmax(0, 1fr) }
   .collection-title { position: static; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem }
@@ -83,7 +80,7 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
 .enter-collection { flex: none; display: inline-block; padding: .8rem 1.4rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none }
 .enter-collection:focus-visible { outline-color: var(--ink) }
 .home .social-links { justify-content: flex-start; padding-top: 1rem }
-.home-gallery { display: grid; gap: var(--gutter); margin-top: 1.25rem }
+.home-gallery { display: grid; align-items: start; gap: var(--gutter); margin-top: 1.25rem }
 @media (min-width: 761px) {
   .home-gallery:is([data-layout="grid"], [data-layout="cover"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -91,9 +88,6 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
   .home-gallery[data-layout="cover"] > :first-child,
   .home-gallery > :only-child { grid-column: 1 / -1 }
 }
-.home-frame { position: relative; height: clamp(18rem, 65svh, 52rem); background: #181817 }
-.home-frame img, .home-frame video { width: 100%; height: 100%; object-fit: cover }
-.home-frame video { object-fit: contain; background: #181817 }
 .masthead a.wordmark { font-size: 1.125rem; text-decoration: none }
 @media (prefers-reduced-motion: no-preference) {
   .home-header h1, .home-gallery { animation: rise-in 420ms var(--ease-out) both }
@@ -104,7 +98,6 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
 }
 @media (max-width: 550px) {
   .home-header { flex-direction: column; align-items: flex-start }
-  .home-frame { height: clamp(16rem, 56svh, 38rem) }
 }
 
 .masthead { border-color: var(--rule) }
@@ -113,15 +106,17 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
   text-transform: uppercase; letter-spacing: .1em; font-size: .875rem;
 }
 article { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gutter) }
-article h1 { font-family: "Times New Roman", Georgia, serif; font-size: clamp(4rem, 7.3vw, 8rem); line-height: .9; letter-spacing: -.075em; text-wrap: balance }
+article h1 { font-size: clamp(4rem, 7.3vw, 8rem); line-height: .9; letter-spacing: -.075em; text-wrap: balance }
 .item-price { padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem }
 .photo-layout { grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-self: start }
-.spread { grid-column: 2; display: flex; gap: .25rem; height: clamp(25rem, 68svh, 52rem) }
+.spread { grid-column: 2; display: flex; gap: .25rem; align-items: flex-start }
 .spread:first-child { grid-column: 1 / -1 }
-.lead-photo, .side-photos button, .thumbs button { position: relative; overflow: hidden; background: #171717 }
+.lead-photo, .side-photos button, .thumbs button { position: relative; overflow: hidden; background: transparent }
 .lead-photo { flex: 1.65; min-width: 0 }
-.photo-layout img { object-fit: cover }
-.side-photos { display: grid; grid-auto-rows: 1fr; flex: 1; min-width: 0; gap: .25rem }
+.photo-layout img { object-fit: contain }
+.spread img { display: block; width: 100%; height: auto }
+.side-photos button { align-self: start }
+.side-photos { display: grid; align-content: start; flex: 1; min-width: 0; gap: .25rem }
 .photo-layout button { padding: 0; color: inherit; border: 0; cursor: pointer }
 .thumbs { display: flex; flex-direction: column; gap: .4rem; width: clamp(2.75rem, 5vw, 5.5rem); max-height: clamp(25rem, 68svh, 52rem); overflow-y: auto }
 .thumbs button { flex: none; width: 100%; aspect-ratio: 3/4 }
@@ -145,7 +140,7 @@ article h1 { font-family: "Times New Roman", Georgia, serif; font-size: clamp(4r
   article { grid-template-columns: minmax(0, 1fr) }
   .photo-layout { display: block }
   .photo-layout .thumbs, .side-photos { display: none }
-  .spread { height: auto; aspect-ratio: 3/4 }
+  .spread { width: 100% }
   article h1 { font-size: clamp(3.25rem, 13vw, 6rem) }
 }
 @media (prefers-reduced-motion: no-preference) {
