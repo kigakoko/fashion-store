@@ -181,6 +181,10 @@ export interface Product {
   slug: string;
   description: string;
   priceMinor: number;
+  /**
+   * Arrange Images below in display order. The first is the cover; the next two are the desktop detail panels.
+   */
+  galleryLayout?: ('editorial' | 'single') | null;
   images: (number | Media)[];
   sizes: {
     label: string;
@@ -337,6 +341,7 @@ export interface ProductsSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   priceMinor?: T;
+  galleryLayout?: T;
   images?: T;
   sizes?:
     | T

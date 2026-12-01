@@ -11,6 +11,14 @@ export const Products: CollectionConfig = {
     { name: 'description', type: 'textarea', required: true },
     { name: 'priceMinor', label: 'Price in kopecks (BYN)', type: 'number', required: true, min: 0,
       validate: (value: number | null | undefined) => Number.isSafeInteger(value) && Number(value) >= 0 || 'Enter a whole number of kopecks.' },
+    {
+      name: 'galleryLayout', type: 'select', defaultValue: 'editorial',
+      options: [
+        { label: 'Main photo with side details', value: 'editorial' },
+        { label: 'Single main photo', value: 'single' },
+      ],
+      admin: { description: 'Arrange Images below in display order. The first is the cover; the next two are the desktop detail panels.' },
+    },
     { name: 'images', type: 'upload', relationTo: 'media', filterOptions: { mimeType: { in: ['image/jpeg', 'image/png', 'image/webp'] } }, hasMany: true, required: true },
     { name: 'sizes', type: 'array', minRows: 1, required: true, fields: [
       { name: 'label', type: 'text', required: true },

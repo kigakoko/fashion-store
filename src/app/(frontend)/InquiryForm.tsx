@@ -9,10 +9,10 @@ const channels = {
   email: { label: 'Email', placeholder: 'name@example.com', type: 'email' },
 } as const
 
-export function InquiryForm({ slug, sizes }: { slug: string; sizes: { id: string; label: string }[] }) {
+export function InquiryForm({ slug, sizes }: { slug: string; sizes: { id: string; label: string; available: boolean }[] }) {
   const [channel, setChannel] = useState<keyof typeof channels>('telegram')
   const [contact, setContact] = useState('')
-  const [size, setSize] = useState(sizes[0]?.id ?? '')
+  const [size, setSize] = useState(sizes.find(row => row.available)?.id ?? '')
   const [result, action, pending] = useActionState(async () => {
     try {
       const response = await fetch('/api/inquiries/submit', {
@@ -26,13 +26,16 @@ export function InquiryForm({ slug, sizes }: { slug: string; sizes: { id: string
       return { sent: false, message: 'We couldn’t send your inquiry. Check your connection and try again.' }
     }
   }, { sent: false, message: '' })
-  if (!sizes.length) return null
+  if (!sizes.some(row => row.available)) return <p>Out of stock</p>
   if (result.sent) return <p role="status">{result.message}</p>
   return <form className="inquiry" action={action}>
-    <h2>Inquire about this item</h2>
-    <label>Size<select name="size" value={size} onChange={e => setSize(e.target.value)} required>
-      {sizes.map(row => <option key={row.id} value={row.id}>{row.label}</option>)}
-    </select></label>
+    <fieldset className="size-options"><legend>Size</legend>
+      {sizes.map(row => <label key={row.id}>
+        <input type="radio" name="size" value={row.id} disabled={!row.available} checked={size === row.id}
+          onChange={() => setSize(row.id)} aria-label={row.available ? row.label : row.label + ' — out of stock'} />
+        <span>{row.label}</span>
+      </label>)}
+    </fieldset>
     <label>Contact method<select name="channel" value={channel} onChange={e => {
       setChannel(e.target.value as keyof typeof channels)
       setContact('')
