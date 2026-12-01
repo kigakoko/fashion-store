@@ -76,9 +76,11 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
   .masthead { min-height: 3.75rem }
 }
 
-body:has(main.home) {
+body:has(main.home, main > .collection) {
   --paper: #000;
   --ink: #f3f2ef;
+  --muted: #b9b8b2;
+  --rule: #777670;
   background: var(--paper);
   color: var(--ink);
   color-scheme: dark;
