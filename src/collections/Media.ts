@@ -5,7 +5,7 @@ export const Media: CollectionConfig = {
   access: { read: ({ req }) => req.user ? true : { visible: { equals: true } } },
   fields: [
     { name: 'alt', type: 'text', required: true },
-    { name: 'visible', label: 'Allow public access to this photo', type: 'checkbox', defaultValue: false },
+    { name: 'visible', label: 'Allow public access to this file', type: 'checkbox', defaultValue: false },
   ],
-  upload: { staticDir: 'media', mimeTypes: ['image/jpeg', 'image/png', 'image/webp'] },
+  upload: { staticDir: 'media', mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm'] },
 }

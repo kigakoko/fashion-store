@@ -17,5 +17,20 @@ export const SiteSettings: GlobalConfig = {
         } catch { return 'Enter the full HTTPS profile URL.' }
       },
     })),
+    {
+      name: 'socialLinks', type: 'array', label: 'Additional social links',
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'url', type: 'text', required: true, validate: (value: string | null | undefined) => {
+          try { if (new URL(value ?? '').protocol === 'https:') return true } catch {}
+          return 'Enter a full HTTPS URL.'
+        } },
+      ],
+    },
+    {
+      name: 'homeMedia', type: 'upload', relationTo: 'media', hasMany: true,
+      label: 'Homepage photos and videos',
+      admin: { description: 'Arrange files in display order. Enable public access in Media for each file you want to show.' },
+    },
   ],
 }

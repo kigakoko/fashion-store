@@ -7,10 +7,16 @@ A single-seller clothing showroom built with Next.js App Router, Payload CMS and
 1. Install Node.js 22.23.5 or another version supported by the `engines` field in `package.json`, along with npm and Docker with Linux container support.
 2. Copy `.env.example` to `.env`. Use the same random alphanumeric database password in `POSTGRES_PASSWORD` and `DATABASE_URL`. Generate a separate random value for `PAYLOAD_SECRET`.
 3. Run `docker compose up -d db`, then `npm ci` and `npm run dev`. To use an existing PostgreSQL server, set `DATABASE_URL` to its connection string and skip the Docker step.
-4. Open the [admin panel](http://localhost:3000/admin) and create the first seller account. The [catalog](http://localhost:3000) runs on the same server.
+4. Open the [admin panel](http://localhost:3000/admin) and create the first seller account. The [homepage](http://localhost:3000) links to the [collection](http://localhost:3000/collection).
 5. Enter the showroom name and contact details in **Site Settings**. Upload photos in **Media** and enable public access for the ones you want to display. In **Products**, enter the item details, slug, price in kopecks and sizes, attach photos, then enable **Published**.
 
 To add a sample jacket in development, run `npm run payload -- run scripts/demo.ts`. You can remove the demo item in the admin panel.
+
+## Homepage
+
+In **Site Settings**, set the showroom name, Instagram, Telegram and email. Use **Additional social links** for other profiles. Empty links are hidden.
+
+Upload photos (JPEG, PNG or WebP) and videos (MP4 or WebM) to **Media**, add a text description and enable **Allow public access to this file**. In **Site Settings → Homepage photos and videos**, select the files in display order and save. Videos play on demand. A generated textile study appears when there are no public homepage files.
 
 ## Checks
 

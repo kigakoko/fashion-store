@@ -411,6 +411,17 @@ export interface SiteSetting {
   email?: string | null;
   instagram?: string | null;
   telegram?: string | null;
+  socialLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Arrange files in display order. Enable public access in Media for each file you want to show.
+   */
+  homeMedia?: (number | Media)[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -423,6 +434,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   instagram?: T;
   telegram?: T;
+  socialLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  homeMedia?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

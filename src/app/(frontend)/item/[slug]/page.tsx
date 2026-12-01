@@ -15,7 +15,7 @@ export default async function Item({ params }: Props) {
   const [product, site] = await Promise.all([productBySlug((await params).slug), settings()])
   if (!product) notFound()
   const contact = site.telegram || (site.email && 'mailto:' + site.email) || site.instagram
-  return <main><header className="masthead"><span className="wordmark">{site.name || 'Showroom'}</span><Link href="/">Back to collection</Link></header><article>
+  return <main><header className="masthead"><Link className="wordmark" href="/">{site.name || 'Showroom'}</Link><Link href="/collection">Back to collection</Link></header><article>
     <div className="gallery">{photos(product).map(photo => <div className="frame" key={photo.id}>
       <Image src={photo.url!} alt={photo.alt} fill sizes="(max-width: 700px) 100vw, 55vw" />
     </div>)}</div>
