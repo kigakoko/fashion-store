@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { createHash } from 'node:crypto'
 import { cms, productBySlug } from '@/catalog'
+import { notifySeller } from '@/notifySeller'
 
 // The showroom runs in one Node process. Keep only hashes in this short-lived counter.
 const counts = new Map<string, number>()
@@ -54,8 +55,15 @@ export async function POST(request: Request) {
     const size = product?.sizes.find(row => row.id === sizeId && row.available)
     if (!size) return fail('This size is no longer available. Refresh the page to see the available sizes.')
     // Anonymous writes are allowed only here, after checking the published product and size.
-    await (await cms()).create({ collection: 'inquiries', overrideAccess: true,
+    const payload = await cms()
+    const inquiry = await payload.create({ collection: 'inquiries', overrideAccess: true,
       data: { product: product.id, size: size.label, channel, contact } })
+    try {
+      const { notifications } = await payload.findGlobal({ slug: 'site-settings', overrideAccess: true, depth: 0, select: { notifications: true } })
+      await notifySeller(notifications, inquiry, product.name)
+    } catch {
+      payload.logger.error(`Could not process seller notifications for inquiry #${inquiry.id}.`)
+    }
     return NextResponse.json({ sent: true, message: 'Inquiry received. The seller will contact you to confirm the details.' }, { status: 201 })
   } catch {
     return fail('We couldn’t save your inquiry. Please try again.', 503)

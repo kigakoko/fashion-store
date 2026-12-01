@@ -30,4 +30,10 @@ Run `npm run generate:types`, `npm run generate:importmap`, `npm run typecheck`,
 
 Customers select an available size and provide one contact method (Telegram, phone or email). The seller can view submissions under **Inquiries** in the admin panel.
 
-The next V2 milestone is seller notifications by email and Telegram. The shipping origin is Minsk. CDEK is a candidate for deliveries to Belarus and Russia. Rates and pickup options depend on the seller’s carrier agreement. The planned payment flow uses a payment link issued manually after the seller confirms availability and shipping.
+In **Site Settings → Seller notifications**, enable email, Telegram, or both and enter the destination for each selected channel. Both are off by default. These destinations are visible only to signed-in admins.
+
+- **Email:** Set `SMTP_HOST`, `SMTP_PORT`, and `SMTP_FROM` in the server environment. Use the sender address authorized by your provider. Set `SMTP_USER` and `SMTP_PASSWORD` if authentication is required. Port 465 uses implicit TLS. Other ports, including 587, require STARTTLS.
+- **Telegram:** Create a bot with @BotFather and store its token in `TELEGRAM_BOT_TOKEN` on the server. Send the bot a message from the receiving chat. For a new bot without a webhook, call the Bot API's `getUpdates` method privately and copy the numeric `message.chat.id` into Site Settings. Keep the token out of public links.
+- Restart the app after changing environment variables. A submission saves the inquiry before attempting each selected delivery. Messages include the inquiry number, product, size and customer contact. Failed deliveries are logged. Inquiries remain available in the admin panel.
+
+The shipping origin is Minsk. CDEK is a candidate for deliveries to Belarus and Russia. Rates and pickup options depend on the seller’s carrier agreement. The planned payment flow uses a payment link issued manually after the seller confirms availability and shipping.

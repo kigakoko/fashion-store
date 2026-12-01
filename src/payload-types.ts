@@ -420,6 +420,15 @@ export interface SiteSetting {
   name?: string | null;
   collectionTitle?: string | null;
   collectionDescription?: string | null;
+  notifications?: {
+    emailEnabled?: boolean | null;
+    recipient?: string | null;
+    telegramEnabled?: boolean | null;
+    /**
+     * Start a chat with the bot before enabling notifications.
+     */
+    chatId?: string | null;
+  };
   email?: string | null;
   instagram?: string | null;
   telegram?: string | null;
@@ -453,6 +462,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
   collectionTitle?: T;
   collectionDescription?: T;
+  notifications?:
+    | T
+    | {
+        emailEnabled?: T;
+        recipient?: T;
+        telegramEnabled?: T;
+        chatId?: T;
+      };
   email?: T;
   instagram?: T;
   telegram?: T;

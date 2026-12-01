@@ -9,6 +9,21 @@ export const SiteSettings: GlobalConfig = {
     { name: 'name', label: 'Showroom name', type: 'text' },
     { name: 'collectionTitle', label: 'Collection title', type: 'text', defaultValue: 'Collection' },
     { name: 'collectionDescription', label: 'Collection description', type: 'textarea' },
+    {
+      name: 'notifications', type: 'group', label: 'Seller notifications',
+      access: { read: ({ req }) => Boolean(req.user) },
+      fields: [
+        { name: 'emailEnabled', type: 'checkbox', label: 'Send inquiries by email', defaultValue: false,
+          validate: value => !value || Boolean(process.env.SMTP_HOST && process.env.SMTP_FROM) || 'Configure SMTP_HOST and SMTP_FROM on the server first.' },
+        { name: 'recipient', type: 'email', label: 'Notification email address', required: true,
+          admin: { condition: (_, siblings) => Boolean(siblings.emailEnabled) } },
+        { name: 'telegramEnabled', type: 'checkbox', label: 'Send inquiries via Telegram', defaultValue: false,
+          validate: value => !value || Boolean(process.env.TELEGRAM_BOT_TOKEN) || 'Configure TELEGRAM_BOT_TOKEN on the server first.' },
+        { name: 'chatId', type: 'text', label: 'Telegram chat ID', required: true,
+          admin: { condition: (_, siblings) => Boolean(siblings.telegramEnabled), description: 'Start a chat with the bot before enabling notifications.' },
+          validate: (value: string | null | undefined) => /^-?[1-9]\d*$/.test(value ?? '') || 'Enter the numeric Telegram chat ID.' },
+      ],
+    },
     { name: 'email', type: 'email' },
     ...(['instagram', 'telegram'] as const).map(name => ({
       name, type: 'text' as const,
