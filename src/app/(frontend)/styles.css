@@ -110,7 +110,6 @@ h2 { font-size: .875rem; font-weight: 600; letter-spacing: .055em; text-transfor
 }
 article { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gutter) }
 article h1 { font-size: clamp(4rem, 7.3vw, 8rem); line-height: .9; letter-spacing: -.075em; text-wrap: balance }
-.collection-title h1, article h1 { font-family: Jost, sans-serif; font-weight: 700; font-style: normal; letter-spacing: -.035em }
 .item-price { padding-bottom: 1.4rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem }
 .photo-layout { grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-self: start }
 .spread { grid-column: 2; display: flex; gap: .25rem; align-items: flex-start }
